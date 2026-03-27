@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>স্বর্গীয় সারপ্রাইজ ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        /* ম্যাজিকাল কার্সর */
+        * { cursor: url('https://cdn.custom-cursor.com/cursors/pack1999/sparkle_cursor.png'), auto !important; margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(135deg, #0d0a2b 0%, #2b1338 50%, #1a0b2e 100%);
+            color: #fff; font-family: 'Noto Serif Bengali', serif; overflow-x: hidden; scroll-behavior: smooth;
+        }
+
+        /* --- ফেজ ১: স্বর্গের সার্ভার প্র্যাঙ্ক --- */
+        #heaven-terminal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: #050212; z-index: 100; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+
+        .terminal-text { color: #f1c40f; font-size: 22px; margin-bottom: 20px; text-shadow: 0 0 10px #f1c40f; height: 60px; font-family: monospace; }
+        .magic-circle {
+            width: 100px; height: 100px; border: 4px dashed #f1c40f; border-radius: 50%;
+            animation: spin 3s linear infinite; box-shadow: 0 0 20px #f1c40f; margin-bottom: 20px;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* --- ফেজ ২: মূল পেজ --- */
+        #main-content {
+            display: none; min-height: 100vh; width: 100%; position: relative;
+            padding: 50px 20px; text-align: center;
+        }
+
+        /* ভাসমান তারা */
+        .star {
+            position: absolute; background: white; border-radius: 50%;
+            box-shadow: 0 0 10px white; animation: twinkle 2s infinite alternate;
+        }
+        @keyframes twinkle { 0% { opacity: 0.3; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.2); } }
+
+        /* গ্লাস কার্ড ডিজাইন (Glassmorphism) */
+        .story-card {
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 20px;
+            padding: 30px; margin: 30px auto; max-width: 650px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); opacity: 0;
+            transform: translateY(40px); transition: all 1s ease-out; display: none;
+        }
+        .story-card.visible { opacity: 1; transform: translateY(0); }
+        .story-card:hover { box-shadow: 0 10px 40px rgba(255, 215, 0, 0.2); }
+
+        .text-fun { color: #ff99cc; font-size: 22px; line-height: 1.6; }
+        .text-motivate { color: #00ffff; font-size: 20px; line-height: 1.6; font-style: italic; }
+        .highlight { color: #ffd700; font-weight: bold; font-size: 26px; }
+
+        .btn-next {
+            background: linear-gradient(45deg, #ff007f, #ffaa00); border: none; padding: 12px 30px;
+            color: white; font-size: 18px; border-radius: 30px; cursor: pointer;
+            margin-top: 20px; transition: 0.3s; box-shadow: 0 5px 15px rgba(255, 0, 127, 0.4); font-weight: bold;
+        }
+        .btn-next:hover { transform: scale(1.1); box-shadow: 0 5px 25px rgba(255, 0, 127, 0.7); }
+
+        /* --- ভিডিও সেকশন (স্বর্গীয় ফ্রেম) --- */
+        .video-container {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 20px;
+        }
+        .divine-video-frame {
+            border: 5px solid #ffd700; border-radius: 15px; padding: 5px;
+            background: rgba(255, 215, 0, 0.1); box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            width: 100%; max-width: 280px; position: relative;
+        }
+        .divine-video-frame video { width: 100%; border-radius: 10px; display: block; }
+        .frame-glow { position: absolute; top:-10px; left:-10px; right:-10px; bottom:-10px; border-radius: 20px; box-shadow: 0 0 20px #ffd700; pointer-events: none; animation: pulse 2s infinite; }
+        
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+    </style>
+</head>
+<body>
+
+    <div id="stars-container"></div>
+
+    <div id="heaven-terminal">
+        <div class="magic-circle"></div>
+        <div id="typewriter" class="terminal-text">Connecting to Heaven's Server...</div>
+    </div>
+
+    <div id="main-content">
+        
+        <div class="story-card" id="card1" style="display:block;">
+            <img src="https://media.giphy.com/media/3o7TKoWXm3okO1kgHC/giphy.gif" style="width: 120px; border-radius: 50%; margin-bottom:15px;">
+            <p class="text-fun">
+                স্বর্গ থেকে খবর এলো, ওদের নাকি সবচেয়ে মিষ্টি পরীটা পৃথিবীতে হারিয়ে গেছে! 🧚‍♀️<br><br>
+                আমি তো ভয়ই পেয়ে গিয়েছিলাম... তারপর শুনলাম তুমি সারাদিন এতো খাও আর পাগলামি করো যে, ওরা ডিসাইড করেছে তোমাকে আর ফেরত নেবে না! 😂
+            </p>
+            <button class="btn-next" onclick="revealCard(2)">সত্যিটা জানতে চাও? ✨</button>
+        </div>
+
+        <div class="story-card" id="card2">
+            <p class="text-motivate">
+                "মজা বাদ দাও। তুমি হয়তো জানো না তুমি কতটা স্পেশাল।<br>
+                তোমার ওই পাগলামি আর মিষ্টি হাসিতে একটা অদ্ভুত জাদু আছে, যা সবার মন ভালো করে দেয়।<br>
+                জীবনে যাই হয়ে যাক, নিজের এই কিউটনেসটা কখনো হারিয়ে যেতে দিও না। তুমি অনেক স্ট্রং!" 💖
+            </p>
+            <button class="btn-next" onclick="revealCard(3)">এবার সবচেয়ে বড় সারপ্রাইজ 🎁</button>
+        </div>
+
+        <div class="story-card" id="card3">
+            <p class="highlight">স্বয়ং ঈশ্বরের আশীর্বাদ! 🙏✨</p>
+            <p style="color: #ccc; margin-bottom: 15px;">আজকের এই বিশেষ দিনে শুধু আমি নই, ঈশ্বর স্বয়ং নেমে এসেছেন তোমাকে স্পেশাল ফিল করাতে...</p>
+            
+            <div class="video-container">
+                <div class="divine-video-frame">
+                    <div class="frame-glow"></div>
+                    <video controls poster="https://i.imgur.com/3YpEHYp.png">
+                        <source src="god_wish1.mp4" type="video/mp4">
+                        আপনার ব্রাউজার ভিডিও সাপোর্ট করছে না।
+                    </video>
+                </div>
+
+                <div class="divine-video-frame">
+                    <div class="frame-glow"></div>
+                    <video controls poster="https://i.imgur.com/3YpEHYp.png">
+                        <source src="god_wish2.mp4" type="video/mp4">
+                        আপনার ব্রাউজার ভিডিও সাপোর্ট করছে না।
+                    </video>
+                </div>
+            </div>
+            
+            <p style="font-size: 14px; color: #aaa; margin-top: 15px;">(ভিডিওগুলোর প্লে বাটনে ক্লিক করে শোনো)</p>
+            <button class="btn-next" onclick="revealCard(4)">শেষ কথা... ❤️</button>
+        </div>
+
+        <div class="story-card" id="card4">
+            <h1 style="color: #ff007f; font-size: 38px; text-shadow: 0 0 20px #ff007f; margin-bottom: 20px;">শুভ জন্মদিন! 🎂🎉</h1>
+            <p class="text-fun" style="color: #fff;">
+                ঈশ্বরের আশীর্বাদ আর আমার একরাশ ভালোবাসা সবসময় তোমার সাথে আছে।<br>
+                জীবনটা হাসিতে, আনন্দে আর প্রচুর খাবারে ভরে উঠুক!<br>
+                সবসময় এমন মিষ্টি আর চার্মিং থেকো।
+            </p>
+            <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" style="width: 150px; margin-top:20px; border-radius:10px;">
+        </div>
+
+    </div>
+
+    <script>
+        // ব্যাকগ্রাউন্ড তারা তৈরি করা
+        const starsContainer = document.getElementById('stars-container');
+        for(let i=0; i<50; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 4 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // টাইপরাইটার ইফেক্ট
+        const typer = document.getElementById('typewriter');
+        function typeText(text, delay, callback) {
+            typer.innerHTML = "";
+            let i = 0;
+            let timer = setInterval(() => {
+                typer.innerHTML += text.charAt(i);
+                i++;
+                if (i >= text.length) {
+                    clearInterval(timer);
+                    if(callback) setTimeout(callback, 800);
+                }
+            }, 50);
+        }
+
+        // ফেজ ১ প্র্যাঙ্ক
+        window.onload = () => {
+            typeText("Connecting to Heaven's Server...", 50, () => {
+                typer.style.color = "#ff0033";
+                typeText("WARNING: Cuteness Overload Detected! Routing to Earth...", 50, () => {
+                    document.getElementById('heaven-terminal').style.opacity = '0';
+                    setTimeout(() => {
+                        document.getElementById('heaven-terminal').style.display = 'none';
+                        document.getElementById('main-content').style.display = 'block';
+                        setTimeout(() => { document.getElementById('card1').classList.add('visible'); }, 100);
+                    }, 1000);
+                });
+            });
+        };
+
+        // কার্ড রিভিল করা
+        function revealCard(num) {
+            let prevCard = document.getElementById('card' + (num - 1));
+            let nextCard = document.getElementById('card' + num);
+            
+            // আগের বাটন লুকিয়ে ফেলা
+            prevCard.querySelector('.btn-next').style.display = 'none';
+            
+            nextCard.style.display = 'block';
+            setTimeout(() => {
+                nextCard.classList.add('visible');
+                nextCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // শেষ কার্ডে কনফেটি
+                if(num === 4) {
+                    triggerConfetti();
+                }
+            }, 100);
+        }
+
+        // কনফেটি (রঙের বৃষ্টি)
+        function triggerConfetti() {
+            var duration = 5 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ffd700', '#ff007f', '#00ffff'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ffd700', '#ff007f', '#00ffff'] });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    </script>
+</body>
+</html>
